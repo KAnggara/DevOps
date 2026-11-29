@@ -20,6 +20,6 @@ jobs:
     name: Build Maven
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: KAnggara/DevOps/mavenbuild@v0.1.17
+      - uses: KAnggara/DevOps/mavenbuild@latest
         with:
           path: action_test/mvn

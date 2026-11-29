@@ -26,6 +26,6 @@ jobs:
     name: Delete Images from Registry
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: KAnggara/DevOps/ghcr/delete@v0.1.17
+      - uses: KAnggara/DevOps/ghcr/delete@latest
         with:
           github_token: ${{ secrets.GH_TOKEN }}
