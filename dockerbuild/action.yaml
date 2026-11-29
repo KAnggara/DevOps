@@ -27,6 +27,13 @@ inputs:
     description: "Strategy for tagging release images on main/master (date or run_number)"
     required: false
     default: "date"
+  build_args:
+    description: "List of build-time variables (KEY=VALUE), newline or comma separated"
+    required: false
+  provenance:
+    description: "Generate SLSA build attestation with buildx (e.g. 'mode=max', 'mode=min', 'false', or 'true'). Default is 'mode=max'"
+    required: false
+    default: "mode=max"
 
 runs:
   using: "composite"
@@ -44,6 +51,8 @@ runs:
         BRANCH: ${{ github.head_ref || github.ref_name }}
         TAG_STRATEGY: ${{ inputs.tag_strategy }}
         RUN_NUMBER: ${{ github.run_number }}
+        BUILD_ARGS: ${{ inputs.build_args }}
+        PROVENANCE: ${{ inputs.provenance }}
       run: $GITHUB_ACTION_PATH/build.sh
 
     - name: Remove Docker credentials

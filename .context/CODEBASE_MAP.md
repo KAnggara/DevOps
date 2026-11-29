@@ -16,8 +16,8 @@ Repository `KAnggara/DevOps` contains reusable GitHub Composite Actions and shel
 ## 1. `dockerbuild/`
 - **Responsibility**: Container image building and pushing to container registries (GHCR / Docker registries) with BuildKit cache optimization and dynamic tagging strategies.
 - **Entry / Key Files**:
-  - [`dockerbuild/action.yaml`](../dockerbuild/action.yaml) — Composite action definition exposing inputs (`path`, `dockerfile_path`, `username`, `password`, `registry`, `image_name`, `tag_strategy`).
-  - [`dockerbuild/build.sh`](../dockerbuild/build.sh) — Docker login, BuildKit activation (`DOCKER_BUILDKIT=1`), cache inline tagging, dynamic environment tag formatting (`main`/`master` -> `release-*`, `feature-*` -> `sit-*`, default -> `dev-*`), and push execution.
+  - [`dockerbuild/action.yaml`](../dockerbuild/action.yaml) — Composite action definition exposing inputs (`path`, `dockerfile_path`, `username`, `password`, `registry`, `image_name`, `tag_strategy`, `build_args`, `provenance`).
+  - [`dockerbuild/build.sh`](../dockerbuild/build.sh) — Docker login, BuildKit/Buildx activation, SLSA provenance attestation (`--provenance=mode=max`), automated OCI build args (`VCS_REF`, `BUILD_DATE`), custom `build_args` parsing, cache inline tagging, dynamic environment tag formatting (`main`/`master` -> `release-*`, `feature-*` -> `sit-*`, default -> `dev-*`), and push execution.
   - [`dockerbuild/post.sh`](../dockerbuild/post.sh) — Cleanup step removing Docker credentials (`docker logout`).
 - **Dependencies**: Docker CLI / BuildKit, bash.
 - **Consumers**: Upstream CI/CD caller workflows (`.github/workflows/dockerbuild.yaml`).

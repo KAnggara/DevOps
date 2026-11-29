@@ -14,6 +14,10 @@ GitHub Action for building and pushing Docker images.
     path: "./"
     dockerfile_path: "./Dockerfile"
     tag_strategy: "date"
+    provenance: "mode=max"
+    build_args: |
+      APP_ENV=production
+      PORT=8080
 ```
 
 ## Inputs
@@ -24,3 +28,5 @@ GitHub Action for building and pushing Docker images.
 - `path`: Build context path (default: `./`).
 - `dockerfile_path`: Path to Dockerfile (default: `./Dockerfile`).
 - `tag_strategy`: Strategy for tagging release images on `main`/`master` (`date` or `run_number`, default: `date`).
+- `build_args`: List of build-time variables (`KEY=VALUE`), newline-separated. `VCS_REF` and `BUILD_DATE` are automatically provided.
+- `provenance`: SLSA build attestation setting for Docker Buildx (e.g. `mode=max`, `mode=min`, `false`, default: `mode=max`).
