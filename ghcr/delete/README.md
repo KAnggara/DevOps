@@ -1,13 +1,14 @@
 # Delete Image From Registry
 
-# Action Step
+GitHub Action for pruning old container image versions from GitHub Container Registry (GHCR).
 
-1. Login to GHCR with `GH_TOKEN`
-2. Validate `ORG_NAME` and `REPO_NAME`
-3. check `KEEP_LATEST` is set, default will keep last 6 images
-4. check `RETENTION_DAYS` is set, default will keep last 60 days
-5. Check Repo is Org or Username
-6. 
+## Action Steps
+
+1. Login to GHCR with `GH_TOKEN`.
+2. Validate `ORG_NAME` and `REPO_NAME`.
+3. Retain the latest `keep_release` release images (default: `5`) and `keep_non_release` non-release images (default: `2`).
+4. Delete older image versions via the GitHub REST API.
+5. Clean up registry login credentials in `post.sh` (`if: always()`).
 
 ## Usage
 

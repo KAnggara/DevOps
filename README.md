@@ -6,6 +6,7 @@ A comprehensive collection of reusable GitHub Composite Actions and orchestratio
 
 ## Repository Structure
 
+- [**`action.yml`**](./action.yml): Root GitHub Action manifest for GitHub Actions Marketplace support.
 - [**`dockerbuild/`**](./dockerbuild/README.md): Build and push container images using Docker BuildKit with inline caching and dynamic branch tagging.
 - [**`ghcr/`**](./ghcr/README.md): GitHub Container Registry utilities for automated package version pruning and image hygiene.
 - [**`helmDeploy/`**](./helmDeploy/README.md): Automated Kubernetes GitOps-style deployments using Helm driven by Git diff detection.

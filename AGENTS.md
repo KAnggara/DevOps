@@ -6,12 +6,12 @@ Welcome to the `KAnggara/DevOps` repository! This document serves as the high-le
 
 ## 1. Baseline Project Context & Documentation
 
-Detailed architectural and design documents are centralized in [`.context/`](file:///Users/i/work/KAnggara/DevOps/.context/):
-- [**`CODEBASE_MAP.md`**](file:///Users/i/work/KAnggara/DevOps/.context/CODEBASE_MAP.md) — Comprehensive module navigation, inputs, dependencies, and key files.
-- [**`ARCHITECTURE.md`**](file:///Users/i/work/KAnggara/DevOps/.context/ARCHITECTURE.md) — Mermaid component flow, request lifecycles, and error boundaries.
-- [**`PROJECT_CONTEXT.md`**](file:///Users/i/work/KAnggara/DevOps/.context/PROJECT_CONTEXT.md) — Project boundaries, actors, glossary, and constraints.
-- [**`DECISIONS.md`**](file:///Users/i/work/KAnggara/DevOps/.context/DECISIONS.md) — Architecture Decision Records (ADRs). Append-only.
-- [**`TODO.md`**](file:///Users/i/work/KAnggara/DevOps/.context/TODO.md) — Technical debt, known issues, and future improvements.
+Detailed architectural and design documents are centralized in the `.context/` directory:
+- [**`CODEBASE_MAP.md`**](.context/CODEBASE_MAP.md) — Comprehensive module navigation, inputs, dependencies, and key files.
+- [**`ARCHITECTURE.md`**](.context/ARCHITECTURE.md) — Mermaid component flow, request lifecycles, and error boundaries.
+- [**`PROJECT_CONTEXT.md`**](.context/PROJECT_CONTEXT.md) — Project boundaries, actors, glossary, and constraints.
+- [**`DECISIONS.md`**](.context/DECISIONS.md) — Architecture Decision Records (ADRs). Append-only.
+- [**`TODO.md`**](.context/TODO.md) — Technical debt, known issues, and future improvements.
 
 ---
 
