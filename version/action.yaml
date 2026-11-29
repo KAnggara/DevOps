@@ -15,12 +15,12 @@ runs:
       run: git fetch --prune --unshallow
 
     - name: Install GitVersion
-      uses: gittools/actions/gitversion/setup@v3.1.1
+      uses: gittools/actions/gitversion/setup@v4.7.2
       with:
-        versionSpec: "6.0.x"
+        versionSpec: "6.3.x"
 
     - name: Execute GitVersion
-      uses: gittools/actions/gitversion/execute@v3.1.1
+      uses: gittools/actions/gitversion/execute@v4.7.2
 
     - name: Create version
       shell: bash

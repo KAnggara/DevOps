@@ -3,7 +3,6 @@
 ## 1. Immediate Tasks
 _Tasks affecting execution reliability, correctness, or security._
 - [ ] [`ghcr/delete/action.yaml:27`](../ghcr/delete/action.yaml#L27): Update hardcoded branch URL `https://raw.githubusercontent.com/KAnggara/DevOps/refs/heads/feature-dockerbuild/ghcr/func` to dynamic repository reference or relative local execution.
-- [ ] [`helmDeploy/action.yaml:18`](../helmDeploy/action.yaml#L18): Align GitVersion version between `helmDeploy` (`v4.0.1` / `6.3.x`) and `version` action (`v3.1.1` / `6.0.x`).
 
 ## 2. Existing Code Annotations (TODO / FIXME)
 _Annotations found directly in source code._
