@@ -61,3 +61,19 @@
 - **Consequences**:
 - Immediate automated verification of all actions before and after new releases.
 - Ensures the `latest` pointer functions correctly across diverse runtimes (Go, Node, Java, Bun).
+
+---
+
+## ADR-006: Docker Buildx Adoption with Provenance Attestation and Build-Args Support
+- **Status**: Accepted
+- **Date**: 2026-11-29
+- **Source**: Jira/GitHub Issue [#34](https://github.com/KAnggara/DevOps/issues/34) & [`dockerbuild/build.sh`](../dockerbuild/build.sh)
+- **Context**: Container registries such as Docker Hub and GHCR require SLSA provenance attestations to display build provenance metadata (commit hash, Dockerfile source, build parameters). Previously, `dockerbuild` executed standard `docker build` without `--provenance`, omitted customizable `build-args`, and did not automatically pass standard OCI metadata like `VCS_REF` and `BUILD_DATE`.
+- **Decision**:
+  - Support `build_args` input in `dockerbuild/action.yaml` (parsing multiline key-value pairs).
+  - Automatically inject `VCS_REF=${SHA}` and `BUILD_DATE=$(date -u +'%Y-%m-%dT%H:%M:%SZ')` as default build arguments alongside inline cache.
+  - Detect `docker buildx` and execute `docker buildx build --provenance=${PROVENANCE} --push ...` when available (defaulting `provenance` to `mode=max`), falling back gracefully to standard `docker build` + `docker push` if buildx is absent.
+- **Consequences**:
+  - Generates verifiable SLSA build attestations on registries supporting OCI attestations.
+  - Standardized OCI build metadata across all container builds.
+  - Fully backward-compatible: callers not specifying `build_args` or `provenance` continue to function seamlessly.

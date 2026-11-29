@@ -38,6 +38,9 @@ Builds container images using BuildKit, leverages registry layer caching (`--cac
     registry: "ghcr.io"
     image_name: ${{ github.repository }}
     tag_strategy: "date" # 'date' (release-YYYYMMDD-HHMM) or 'run_number' (release-123)
+    provenance: "mode=max" # default 'mode=max' for SLSA provenance attestation
+    build_args: |
+      APP_ENV=production
 ```
 
 ---
