@@ -10,6 +10,8 @@ abort() {
 
 login() {
   echo "🔐 Login ke registry: ${REGISTRY}"
+  # Matikan xtrace sementara agar token tidak terekspos jika runner dalam mode debug
+  { set +x; } 2>/dev/null
   echo "${PASSWORD}" | docker login -u "${USERNAME}" --password-stdin "${REGISTRY}" || abort "Gagal login!"
 }
 
@@ -35,16 +37,22 @@ docker_build() {
       else
         TAG1="release-${DATE}"
       fi
+      TAG_ARGS=(-t "${REGISTRY}/${IMAGE_NAME}:${TAG1}" -t "${REGISTRY}/${IMAGE_NAME}:latest")
+      TAGS_STR="${TAG1}, latest"
       ;;
     feature-*)
       TAG1="sit-${SHORT_SHA}"
+      TAG_ARGS=(-t "${REGISTRY}/${IMAGE_NAME}:${TAG1}")
+      TAGS_STR="${TAG1}"
       ;;
     *)
       TAG1="dev-${SHORT_SHA}"
+      TAG_ARGS=(-t "${REGISTRY}/${IMAGE_NAME}:${TAG1}")
+      TAGS_STR="${TAG1}"
       ;;
   esac
 
-  echo "🔖 Tag yang digunakan: ${TAG1}, latest"
+  echo "🔖 Tag yang digunakan: ${TAGS_STR}"
 
   # Aktifkan BuildKit untuk performa lebih baik dan fitur caching modern
   export DOCKER_BUILDKIT=1
@@ -58,11 +66,13 @@ docker_build() {
     --cache-from "${REGISTRY}/${IMAGE_NAME}:latest" \
     --pull \
     -f "${DOCKERFILE}" \
-    -t "${REGISTRY}/${IMAGE_NAME}:${TAG1}" \
-    -t "${REGISTRY}/${IMAGE_NAME}:latest" .
+    "${TAG_ARGS[@]}" .
 
   echo "🚀 Push image ke ${REGISTRY}"
-  docker push --all-tags "${REGISTRY}/${IMAGE_NAME}"
+  docker push "${REGISTRY}/${IMAGE_NAME}:${TAG1}"
+  if [[ "${BRANCH}" == "main" || "${BRANCH}" == "master" ]]; then
+    docker push "${REGISTRY}/${IMAGE_NAME}:latest"
+  fi
 }
 
 main() {
